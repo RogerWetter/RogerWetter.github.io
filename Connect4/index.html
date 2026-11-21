@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>RW - Connect 4!</title>
-    <link rel="icon" href="../../icons/Initials.png">
-    <link rel="stylesheet" href="../../style.css?v=1">
-    <link rel="stylesheet" href="../style.css?v=1.1">
-    <script src="script.js"></script>
+    <link rel="icon" href="../icons/Initials.png">
+    <link rel="stylesheet" href="../style.css?v=1.6">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="script.js?v=2"></script>
 </head>
-<script src="../../themeScript.js"></script>
-<script src="../../i18n.js"></script>
+<script src="../themeScript.js"></script>
+<script src="../i18n.js"></script>
 <body>
 
 <nav class="navbar">
@@ -27,9 +27,20 @@
 <main id="main-content">
 <div class="connect4__header">
     <h1>Connect 4!</h1>
-    <div class="connect4__header__buttons">
-        <button id="new_game_btn" type="button" class="button" data-i18n="connect4.newGame">New game</button>
-        <button id="undo_btn" type="button" class="button" data-i18n="connect4.undo">Undo</button>
+    <div class="player-controls connect4__controls">
+        <button id="undo_btn" type="button" class="player-control"
+                data-i18n-aria-label="connect4.undo" data-i18n-title="connect4.undo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2"/>
+            </svg>
+        </button>
+        <button id="new_game_btn" type="button" class="player-control"
+                data-i18n-aria-label="connect4.newGame" data-i18n-title="connect4.newGame">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 7v5h-5M4 17v-5h5"/>
+                <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/>
+            </svg>
+        </button>
     </div>
     <output id="output" aria-live="polite" data-i18n="connect4.turnBlue"></output>
 </div>
@@ -37,7 +48,7 @@
 <div class="board"></div>
 </main>
 
-<script src="../../navbar.js"></script>
+<script src="../navbar.js"></script>
 <script>
   updateConnect4Texts()
   showBoard()

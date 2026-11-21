@@ -4,31 +4,6 @@
   width: min(1200px, 90vw);
 }
 
-.gallery__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.8rem;
-}
-
-.gallery__create-button,
-.gallery__random-button {
-  border: 1px solid var(--color-fg);
-  background: var(--color-bgl);
-  color: var(--color-fg);
-  border-radius: 0.6rem;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-}
-
-.gallery__create-button {
-  text-decoration: none;
-}
-
-.gallery__random-button {
-  cursor: pointer;
-}
-
 .gallery__hint,
 .gallery__status {
   margin: 1rem auto;

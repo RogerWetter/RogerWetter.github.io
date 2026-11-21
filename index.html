@@ -12,15 +12,16 @@
     <meta property="og:url" content="https://roger-wetter.com/">
     <title>Roger Wetter</title>
     <link rel="icon" href="icons/Initials.png">
-    <link type="text/css" rel="stylesheet" media="screen" href="style.css?v=1.0" />
+    <link type="text/css" rel="stylesheet" media="screen" href="style.css?v=1.6" />
+    <link rel="stylesheet" href="project-list.css?v=1">
 </head>
 <script src="themeScript.js"></script>
 <script src="i18n.js"></script>
 <body>
 <header>
-    <nav class="navbar">
-        <div id="main-page-navbar-container" class="navbar__container">
-            <a href="/" id="main-page-logo" class="navbar__logo">RW</a>
+    <nav class="navbar home-navbar">
+        <div class="navbar__container home-navbar__container">
+            <a href="/" class="navbar__logo">RW</a>
         </div>
     </nav>
     <div id="theme-toggle-case">
@@ -31,39 +32,31 @@
 
 <main id="main-content">
 <h1 class="rainbow__text" data-i18n="home.explore">Explore Roger Wetter!</h1>
-<ul class="picture__grid">
-    <li class="picture__container">
-        <a href="Projects">
-            <img src="Pictures/code.webp" alt="Projects" class="picture">
-            <div class="overlay">
-                <div class="overlay__text" data-i18n="home.projects">PROJECTS</div>
-            </div>
+<ul class="proj__list home__proj__list">
+    <li class="proj__item">
+        <a href="/Connect4" class="proj__links">
+            <img src="icons/connect4_icon2.svg" alt="Connect 4!" class="icons">
+            <div class="appName">Connect 4!</div>
         </a>
     </li>
-    <li class="picture__container">
-        <a href="Gallery">
-            <img src="Pictures/canvas.png" alt="Gallery" class="picture">
-            <div class="overlay">
-                <div class="overlay__text" data-i18n="home.gallery">GALLERY</div>
-            </div>
+    <li class="proj__item">
+        <a href="/drawboard" class="proj__links">
+            <img src="icons/drawboard_edit_icon.svg?v=9" alt="Drawboard" class="icons">
+            <div class="appName">Drawboard</div>
         </a>
     </li>
-    <!-- <li class="picture__container">
-        <a href="About">
-            <img src="Pictures/me.webp" alt="About" class="picture">
-            <div class="overlay">
-                <div class="overlay__text">ABOUT</div>
-            </div>
+    <li class="proj__item">
+        <a href="/Gallery" class="proj__links">
+            <img src="icons/drawboard_icon.svg" alt="Gallery" class="icons">
+            <div class="appName" data-i18n="nav.gallery">Gallery</div>
         </a>
     </li>
-    <li class="picture__container">
-        <a href="Contact">
-            <img src="Pictures/contact.webp" alt="Contact" class="picture">
-            <div class="overlay">
-                <div class="overlay__text">CONTACT</div>
-            </div>
+    <li class="proj__item">
+        <a href="/GameOfLife" class="proj__links">
+            <img src="icons/Game_of_Life_icon.svg" alt="Game of Life" class="icons">
+            <div class="appName">Game of Life</div>
         </a>
-    </li> -->
+    </li>
 </ul>
 </main>
 

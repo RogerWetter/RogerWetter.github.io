@@ -1,6 +1,5 @@
 const galleryGrid = document.getElementById('gallery-grid');
 const galleryStatus = document.getElementById('gallery-status');
-const galleryRandomBtn = document.getElementById('gallery-random-btn');
 const githubOwner = 'RogerWetter';
 const githubRepo = 'RogerWetter.github.io';
 const galleryStorageKey = 'rw.gallery.customImages';
@@ -13,14 +12,12 @@ const isSupportedImage = (name) =>
 
 const isSafeDataImage = (url) => /^data:image\/(png|jpeg|jpg|webp|gif|avif);base64,/i.test(url);
 
-let renderedItems = [];
 let loadedImagesCache = [];
 let galleryLoaded = false;
 let lastGalleryErrorStatus = null;
 
 const t = (key, values = {}) => i18n()?.t(key, values) ?? key;
 const getImageWordForCount = (count) => count === 1 ? t('gallery.image.one') : t('gallery.image.many');
-const getRandomItem = (items) => items[Math.floor(Math.random() * items.length)];
 const isValidDrawboardImage = (image) =>
   image &&
   typeof image.name === 'string' &&
@@ -29,7 +26,6 @@ const isValidDrawboardImage = (image) =>
 
 const renderImages = (images) => {
   galleryGrid.innerHTML = '';
-  renderedItems = [];
   galleryLoaded = true;
   lastGalleryErrorStatus = null;
 
@@ -98,7 +94,6 @@ const renderImages = (images) => {
     item.appendChild(link);
     item.appendChild(meta);
     galleryGrid.appendChild(item);
-    renderedItems.push(item);
   });
 
   const imageWord = getImageWordForCount(images.length);
@@ -189,18 +184,7 @@ const loadGallery = async () => {
   }
 };
 
-galleryRandomBtn.addEventListener('click', () => {
-  if (!renderedItems.length) return;
-  renderedItems.forEach((item) => item.classList.remove('gallery__item--spotlight'));
-  const randomItem = getRandomItem(renderedItems);
-  randomItem.classList.add('gallery__item--spotlight');
-  randomItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-
 const translateGalleryControls = () => {
-  const createButton = document.querySelector('.gallery__create-button');
-  if (createButton) createButton.textContent = t('gallery.create');
-  if (galleryRandomBtn) galleryRandomBtn.textContent = t('gallery.random');
   if (galleryLoaded) {
     renderImages(loadedImagesCache);
   } else if (lastGalleryErrorStatus) {
@@ -236,8 +220,6 @@ loadGallery();
 
   const collectTargets = () => {
     const list = [];
-    const actions = document.querySelector('.gallery__actions');
-    if (actions) list.push(actions);
     const status = document.getElementById('gallery-status');
     if (status) list.push(status);
     document.querySelectorAll('#gallery-grid > .gallery__item').forEach((el) => list.push(el));
@@ -300,7 +282,7 @@ loadGallery();
     requestUpdate();
   };
 
-  // Compute t for a given page-Y position (in viewport coordinates).
+  // Compute t for an element's top edge in viewport coordinates.
   // t = 0: position is well below the navbar (no effect).
   // t = 1: position has reached the navbar bottom or is above it.
   const tAt = (y, navbarBottom) => {
@@ -327,8 +309,7 @@ loadGallery();
       // transform-affected values are ever read back, so the calculation
       // is stable across frames.
       const viewportTop = top - scrollY;
-      const centreY = viewportTop + height / 2;
-      const t = tAt(centreY, navbarBottom);
+      const t = tAt(viewportTop, navbarBottom);
       if (t <= 0) {
         el.style.transform = '';
         el.style.transformOrigin = '';

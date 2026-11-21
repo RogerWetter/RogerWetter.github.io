@@ -1,0 +1,249 @@
+.game-of-life-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.game-of-life-page > header {
+  flex: 0 0 auto;
+}
+
+.game-of-life {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: clamp(0.5rem, 1.5vh, 1.25rem) clamp(0.5rem, 2vw, 1.5rem) 0.5rem;
+}
+
+.game-of-life__heading {
+  position: relative;
+}
+
+.game-of-life__heading-copy {
+  width: 100%;
+}
+
+.game-of-life__heading h1,
+.game-of-life__description {
+  text-align: center;
+}
+
+.game-of-life__description {
+  margin: 1rem auto 1.5rem;
+}
+
+.game-of-life__utility {
+  display: flex;
+  gap: 0.5rem;
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+}
+
+.game-of-life__utility .player-control {
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.55rem;
+}
+
+.game-of-life__player {
+  margin-bottom: 1rem;
+}
+
+.game-of-life__status {
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.game-of-life__board-scroll {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-of-life__board {
+  --cell-size: 16px;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-width), var(--cell-size));
+  grid-auto-rows: var(--cell-size);
+  width: max-content;
+  margin: 0 auto;
+  border: 1px solid var(--color-fg);
+  background: var(--color-bgl);
+}
+
+.game-of-life__cell {
+  min-width: 0;
+  padding: 0;
+  border: min(1px, calc(var(--cell-size) / 4)) solid color-mix(in srgb, var(--color-fg) 20%, transparent);
+  background: transparent;
+  cursor: pointer;
+}
+
+.game-of-life__cell[aria-pressed="true"] {
+  background: var(--color-s);
+}
+
+.game-of-life__cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+}
+
+.game-of-life__dialog {
+  width: min(92vw, 34rem);
+  max-height: min(85vh, 42rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg) 25%, transparent);
+  border-radius: 1rem;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+}
+
+.game-of-life__dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(2px);
+}
+
+.game-of-life__dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.game-of-life__dialog-heading h2 {
+  font-size: 1.35rem;
+}
+
+.game-of-life__dialog-close {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.35rem;
+}
+
+.game-of-life__settings-fields {
+  display: grid;
+  grid-template-columns: 1fr 7rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.game-of-life__settings-fields input {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg) 35%, transparent);
+  border-radius: 0.5rem;
+  background: var(--color-bgl);
+  color: var(--color-fg);
+  font-size: 1rem;
+}
+
+.game-of-life__dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.game-of-life__dialog .button {
+  margin: 0;
+  border: 1px solid var(--color-fg);
+  cursor: pointer;
+}
+
+.game-of-life__rules {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 0 1.25rem;
+  line-height: 1.5;
+}
+
+.game-of-life__pattern-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.game-of-life__pattern {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg) 30%, transparent);
+  border-radius: 0.65rem;
+  background: var(--color-bgl);
+  color: var(--color-fg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.game-of-life__pattern:hover:not(:disabled) {
+  border-color: var(--color-s);
+  background: color-mix(in srgb, var(--color-s) 12%, var(--color-bgl));
+}
+
+.game-of-life__pattern:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.game-of-life__pattern-size {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.game-of-life__pattern--random {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.game-of-life__pattern--random .game-of-life__pattern-size {
+  flex: 0 1 auto;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 500px) {
+  .game-of-life {
+    margin-top: 1rem;
+  }
+
+  .game-of-life__heading {
+    padding-top: 3rem;
+  }
+
+  .game-of-life__utility {
+    gap: 0.35rem;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .game-of-life__utility .player-control {
+    width: 2.35rem;
+    height: 2.35rem;
+    padding: 0.45rem;
+  }
+
+  .game-of-life__dialog {
+    padding: 1.1rem;
+  }
+}

@@ -221,8 +221,14 @@ function updateConnect4Texts() {
     setLocalizedStrings()
     const newGameButton = document.getElementById("new_game_btn")
     const undoButton = document.getElementById("undo_btn")
-    if (newGameButton) newGameButton.textContent = t("connect4.newGame")
-    if (undoButton) undoButton.textContent = t("connect4.undo")
+    if (newGameButton) {
+        newGameButton.setAttribute("aria-label", t("connect4.newGame"))
+        newGameButton.title = t("connect4.newGame")
+    }
+    if (undoButton) {
+        undoButton.setAttribute("aria-label", t("connect4.undo"))
+        undoButton.title = t("connect4.undo")
+    }
 
     const output = document.getElementById("output")
     if (output && gameActive && stateSeq.length === 0 && !state.flat().some(Boolean)) {

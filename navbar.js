@@ -1,10 +1,10 @@
 // navbar.js
 
 const navItems = [
-  { key: 'nav.projects', fallback: 'Projects', link: '/Projects' },
+  { key: 'nav.connect4', fallback: 'Connect 4', link: '/Connect4' },
+  { key: 'nav.drawboard', fallback: 'Drawboard', link: '/drawboard' },
   { key: 'nav.gallery', fallback: 'Gallery', link: '/Gallery' },
-  // { key: 'nav.about', fallback: 'About', link: '/About' },
-  // { key: 'nav.contact', fallback: 'Contact', link: '/Contact' }
+  { key: 'nav.gameOfLife', fallback: 'Game of Life', link: '/GameOfLife' }
 ];
 
 const navbarContainer = document.querySelector('.navbar__menu');

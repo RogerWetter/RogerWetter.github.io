@@ -24,7 +24,7 @@ const {
 
 test('SUBMISSION_MARKER matches the marker the drawboard injects', () => {
   // Keep this in sync with GALLERY_SUBMISSION_MARKER in
-  // Projects/drawboard/drawboard.js — the two have to agree byte-for-byte
+  // drawboard/drawboard.js — the two have to agree byte-for-byte
   // or the workflow will reject every submission.
   assert.equal(SUBMISSION_MARKER, '<!-- gallery-submission -->');
 });
