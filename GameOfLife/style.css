@@ -152,6 +152,14 @@
   font-size: 1rem;
 }
 
+.game-of-life__settings-fields input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  justify-self: start;
+  accent-color: var(--color-s);
+}
+
 .game-of-life__dialog-actions {
   display: flex;
   justify-content: flex-end;
